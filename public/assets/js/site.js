@@ -1,4 +1,4 @@
-/* POSTRIX 공통 스크립트: 상단 바, 하단, 슬라이더, 그림, 문의 양식 */
+/* POSTRIX 공통 스크립트: 상단 바, 하단, 그림, 문의 양식 */
 {
   // 회사 정보: 값이 정해지면 여기만 고치면 모든 페이지에 반영됩니다.
   const CONFIG = {
@@ -18,23 +18,36 @@
   const tbd = '<em class="tbd">준비 중</em>';
   const val = v => v ? v.replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])) : tbd;
 
+  // 사업 분야 (메뉴와 하단에 함께 쓰입니다)
+  const SERVICES = [
+    ['automation', '업무 자동화'],
+    ['system', '업무용 웹 프로그램'],
+    ['saas', 'SaaS 개발'],
+    ['web', '홈페이지·광고 페이지'],
+    ['extension', '확장 프로그램 개발'],
+    ['operation', '사이트 운영·관리']
+  ];
+
   // ---------- 상단 바 ----------
   const menu = [
     { key: 'home', label: '홈', href: 'index.html' },
     { key: 'about', label: '회사 소개', items: [
       ['about', '회사 개요', 'about/index.html'],
       ['about-greeting', '대표 인사말', 'about/greeting.html'],
+      ['about-values', '비전·핵심 가치', 'about/values.html'],
       ['about-ceo', '대표 경력', 'about/ceo.html'],
       ['about-history', '연혁', 'about/history.html']
     ]},
-    { key: 'services', label: '서비스', items: [
-      ['services', '서비스 전체', 'services/index.html'],
-      ['', '웹사이트 제작', 'services/index.html#web'],
-      ['', '업무 자동화 시스템', 'services/index.html#automation'],
-      ['', '응용 소프트웨어 개발', 'services/index.html#software']
+    { key: 'services', label: '사업 분야', items: [
+      ['services', '사업 분야 전체', 'services/index.html'],
+      ...SERVICES.map(([id, l]) => ['', l, 'services/index.html#' + id]),
+      ['services-process', '진행 절차', 'services/process.html']
     ]},
     { key: 'portfolio', label: '포트폴리오', href: 'portfolio/index.html' },
-    { key: 'contact', label: '문의', href: 'contact/index.html' }
+    { key: 'contact', label: '고객 지원', items: [
+      ['contact', '프로젝트 문의', 'contact/index.html'],
+      ['contact-faq', '자주 묻는 질문', 'contact/faq.html']
+    ]}
   ];
   const group = page.split('-')[0];
   const navHtml = menu.map((m, i) => {
@@ -79,11 +92,11 @@
   ft.innerHTML = `<div class="wrap">
     <div class="top">
       <div class="about"><a class="logo" href="${u('index.html')}"><img src="${u('assets/img/logo.svg')}" alt=""><span>POSTRIX</span></a>
-        <p>학교와 기관의 반복 업무를 웹으로 옮기는 소프트웨어 개발사. 상담부터 개발, 인수인계까지 끝까지 책임집니다.</p></div>
-      ${col('회사 소개', [['회사 개요', 'about/index.html'], ['대표 인사말', 'about/greeting.html'], ['대표 경력', 'about/ceo.html'], ['연혁', 'about/history.html']])}
-      ${col('서비스', [['웹사이트 제작', 'services/index.html#web'], ['업무 자동화 시스템', 'services/index.html#automation'], ['응용 소프트웨어 개발', 'services/index.html#software']])}
-      ${col('포트폴리오', [['전체 사례', 'portfolio/index.html'], ['노트북 대여·관리 포털', 'portfolio/school-laptop.html']])}
-      ${col('문의', [['프로젝트 문의', 'contact/index.html'], ['개인정보 처리방침', 'privacy.html']])}
+        <p>고객의 목소리에 귀 기울이고 신뢰를 지키는 소프트웨어 개발사. 업무 자동화부터 SaaS 개발, 사이트 운영까지 맡습니다.</p></div>
+      ${col('회사 소개', [['회사 개요', 'about/index.html'], ['대표 인사말', 'about/greeting.html'], ['비전·핵심 가치', 'about/values.html'], ['대표 경력', 'about/ceo.html'], ['연혁', 'about/history.html']])}
+      ${col('사업 분야', [...SERVICES.map(([id, l]) => [l, 'services/index.html#' + id]), ['진행 절차', 'services/process.html']])}
+      ${col('포트폴리오', [['전체 프로젝트', 'portfolio/index.html'], ['학교 노트북 대여·관리 프로그램', 'portfolio/school-laptop.html'], ['포스트릭스 공식 홈페이지', 'portfolio/index.html#homepage']])}
+      ${col('고객 지원', [['프로젝트 문의', 'contact/index.html'], ['자주 묻는 질문', 'contact/faq.html'], ['개인정보 처리방침', 'privacy.html']])}
     </div>
     <div class="bot">
       <dl>
@@ -115,40 +128,7 @@
       </tbody></table>
     </div></div>`;
 
-  const folder = `<svg viewBox="0 0 300 250" aria-hidden="true">
-    <defs>
-      <linearGradient id="fy" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe37f"/><stop offset="1" stop-color="#ffbb10"/></linearGradient>
-      <linearGradient id="fb" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f8b400"/><stop offset="1" stop-color="#e08f00"/></linearGradient>
-      <linearGradient id="mg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7cb7ff"/><stop offset="1" stop-color="#1d4ed8"/></linearGradient>
-    </defs>
-    <g stroke="#ffc928" stroke-width="6" stroke-linecap="round"><line x1="248" y1="40" x2="260" y2="16"/><line x1="264" y1="58" x2="288" y2="46"/><line x1="232" y1="30" x2="234" y2="6"/></g>
-    <path d="M20 62q0-12 12-12h72q8 0 12 8l8 12h120q12 0 12 12v128q0 12-12 12H32q-12 0-12-12z" fill="url(#fb)"/>
-    <g transform="rotate(-9 125 95)"><rect x="66" y="28" width="112" height="132" rx="9" fill="#fff"/>
-      <path d="M84 58l7 7 14-15M84 90l7 7 14-15" stroke="#22b35e" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
-      <rect x="114" y="54" width="48" height="7" rx="3.5" fill="#e4e7ec"/><rect x="114" y="86" width="40" height="7" rx="3.5" fill="#e4e7ec"/><rect x="84" y="118" width="78" height="7" rx="3.5" fill="#eef0f3"/></g>
-    <g transform="rotate(7 190 100)"><rect x="134" y="38" width="110" height="122" rx="9" fill="#fff"/>
-      <rect x="146" y="54" width="86" height="62" rx="6" fill="#dceafe"/><circle cx="214" cy="70" r="7" fill="#fbbf24"/>
-      <path d="M146 116l26-30 18 18 14-13 28 25z" fill="#3b82f6"/><rect x="146" y="128" width="60" height="7" rx="3.5" fill="#e4e7ec"/></g>
-    <rect x="44" y="96" width="32" height="32" rx="4" fill="#f9a8d4" transform="rotate(-14 60 112)"/>
-    <rect x="56" y="128" width="26" height="26" rx="4" fill="#93c5fd" transform="rotate(8 69 141)"/>
-    <path d="M8 114q-2-12 10-12h252q12 0 10 12l-14 106q-2 12-14 12H34q-12 0-14-12z" fill="url(#fy)"/>
-    <path d="M22 110h246" stroke="#fff" stroke-opacity=".6" stroke-width="3" stroke-linecap="round"/>
-    <line x1="242" y1="206" x2="270" y2="234" stroke="#2b2b30" stroke-width="15" stroke-linecap="round"/>
-    <circle cx="214" cy="176" r="40" fill="url(#mg)" stroke="#fff" stroke-width="8"/>
-    <path d="M190 160a30 30 0 0 1 22-14" stroke="#fff" stroke-opacity=".7" stroke-width="5" fill="none" stroke-linecap="round"/>
-    <circle cx="210" cy="172" r="12" stroke="#fff" stroke-width="5" fill="none"/><path d="M219 181l10 10" stroke="#fff" stroke-width="5" stroke-linecap="round"/>
-  </svg>`;
-
-  const mui = () => `<div class="mui" aria-hidden="true">
-    <div class="top">POSTRIX<i></i></div>
-    <h5>내 대여</h5>
-    <div class="card"><small>대여 중인 노트북</small><b>12번</b><small>반납 예정 12월 18일</small><span>반납 신청</span></div>
-    <div class="row"><div><b>교과 대여</b><small>3~4교시</small></div><span class="chip">승인</span></div>
-    <div class="row"><div><b>가정 대여</b><small>12.22 ~ 12.26</small></div><span class="chip w">대기</span></div>
-  </div>`;
   document.querySelectorAll('[data-ui]').forEach(el => { el.innerHTML = ui(); });
-  document.querySelectorAll('[data-ui-m]').forEach(el => { el.innerHTML = mui(); });
-  document.querySelectorAll('[data-folder]').forEach(el => { el.innerHTML = folder; });
 
   // 아이콘 (노란색)
   const Y = '#ffc928', K = '#1b1b1f';
@@ -163,54 +143,25 @@
     care: `<svg viewBox="0 0 40 40"><path d="M7 22v-3a13 13 0 0 1 26 0v3" stroke="${K}" stroke-width="2.4" fill="none"/><rect x="4" y="20" width="8" height="12" rx="3" fill="${Y}" stroke="${K}" stroke-width="2"/><rect x="28" y="20" width="8" height="12" rx="3" fill="${Y}" stroke="${K}" stroke-width="2"/><path d="M32 32c0 3-4 5-9 5" stroke="${K}" stroke-width="2" fill="none" stroke-linecap="round"/></svg>`,
     shield: `<svg viewBox="0 0 48 48"><path d="M24 4l17 7v11c0 11-8 18-17 22C15 40 7 33 7 22V11z" fill="${Y}"/><path d="M16 24l6 6 11-12" stroke="${K}" stroke-width="3.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
     field: `<svg viewBox="0 0 48 48"><circle cx="24" cy="20" r="14" fill="${Y}"/><path d="M24 34v10M17 44h14" stroke="${K}" stroke-width="3" stroke-linecap="round"/><path d="M19 20l4 4 7-8" stroke="${K}" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
+    system: `<svg viewBox="0 0 48 48"><rect x="4" y="7" width="40" height="34" rx="5" fill="${Y}"/><path d="M16 7v34" stroke="${K}" stroke-width="2.6"/><path d="M9 15h3M9 21h3" stroke="${K}" stroke-width="2.6" stroke-linecap="round"/><path d="M22 16h15M22 24h15M22 32h9" stroke="${K}" stroke-width="3" stroke-linecap="round"/></svg>`,
+    saas: `<svg viewBox="0 0 48 48"><path d="M12 39a8.5 8.5 0 0 1-1.6-16.9A13 13 0 0 1 35.6 18 9.6 9.6 0 0 1 36 39z" fill="${Y}"/><path d="M16 27l8-4.5 8 4.5-8 4.5z" fill="#fff" stroke="${K}" stroke-width="2.2" stroke-linejoin="round"/><path d="M16 31.5l8 4.5 8-4.5" stroke="${K}" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
+    ad: `<svg viewBox="0 0 48 48"><path d="M13 29l3 11h6l-2.5-11" fill="#fff" stroke="${K}" stroke-width="2.4" stroke-linejoin="round"/><path d="M6 18h10l18-9v30l-18-9H6z" fill="${Y}" stroke="${K}" stroke-width="2.4" stroke-linejoin="round"/><path d="M16 18v12" stroke="${K}" stroke-width="2.4"/><path d="M39 17c2.2 2 3.3 4.4 3.3 7s-1.1 5-3.3 7" stroke="${K}" stroke-width="2.6" fill="none" stroke-linecap="round"/></svg>`,
+    extension: `<svg viewBox="0 0 48 48"><path d="M7 14h8a5 5 0 1 1 10 0h8v8a5 5 0 1 1 0 10v8H25a5 5 0 1 0-10 0H7z" fill="${Y}" stroke="${K}" stroke-width="2.4" stroke-linejoin="round"/></svg>`,
+    operation: `<svg viewBox="0 0 48 48"><rect x="4" y="7" width="40" height="28" rx="4" fill="${Y}"/><path d="M18 41h12M24 35v6" stroke="${K}" stroke-width="3" stroke-linecap="round"/><path d="M9 22h7l3-6 5 12 4-8 2 2h9" stroke="${K}" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
+    listen: `<svg viewBox="0 0 48 48"><path d="M8 6h32a4 4 0 0 1 4 4v20a4 4 0 0 1-4 4H22l-10 8v-8H8a4 4 0 0 1-4-4V10a4 4 0 0 1 4-4z" fill="${Y}"/><path d="M24 28s-8-5-8-10a4 4 0 0 1 8-1 4 4 0 0 1 8 1c0 5-8 10-8 10z" fill="${K}"/></svg>`,
+    contract: `<svg viewBox="0 0 48 48"><path d="M9 4h20l9 9v31H9z" fill="${Y}"/><path d="M29 4v9h9" fill="#f2ad00"/><path d="M15 19h17M15 25h17M15 31h9" stroke="${K}" stroke-width="2.6" stroke-linecap="round"/><path d="M15 39c3-3 5 1 8-1s4-2 7 0" stroke="${K}" stroke-width="2.2" fill="none" stroke-linecap="round"/></svg>`,
+    front: `<svg viewBox="0 0 48 48"><rect x="4" y="7" width="40" height="34" rx="5" fill="${Y}"/><path d="M4 15h40" stroke="${K}" stroke-width="2.4"/><circle cx="9.5" cy="11" r="1.6" fill="${K}"/><circle cx="14.5" cy="11" r="1.6" fill="${K}"/><rect x="10" y="20" width="28" height="8" rx="2" fill="#fff" stroke="${K}" stroke-width="2"/><path d="M10 34h12M27 34h11" stroke="${K}" stroke-width="2.6" stroke-linecap="round"/></svg>`,
+    back: `<svg viewBox="0 0 48 48"><path d="M8 11v26c0 3.3 7.2 6 16 6s16-2.7 16-6V11" fill="${Y}" stroke="${K}" stroke-width="2.2"/><path d="M8 20c0 3.3 7.2 6 16 6s16-2.7 16-6M8 29c0 3.3 7.2 6 16 6s16-2.7 16-6" stroke="${K}" stroke-width="2.2" fill="none"/><ellipse cx="24" cy="11" rx="16" ry="6" fill="#ffdb57" stroke="${K}" stroke-width="2.2"/></svg>`,
+    flow: `<svg viewBox="0 0 48 48"><path d="M15 24h5c5 0 5-12 10-12h3M20 24c5 0 5 12 10 12h3" stroke="${K}" stroke-width="2.2" fill="none"/><rect x="3" y="18" width="12" height="12" rx="3" fill="${Y}" stroke="${K}" stroke-width="2"/><rect x="33" y="6" width="12" height="12" rx="3" fill="${Y}" stroke="${K}" stroke-width="2"/><rect x="33" y="30" width="12" height="12" rx="3" fill="${Y}" stroke="${K}" stroke-width="2"/></svg>`,
+    deploy: `<svg viewBox="0 0 48 48"><path d="M12 39a8.5 8.5 0 0 1-1.6-16.9A13 13 0 0 1 35.6 18 9.6 9.6 0 0 1 36 39z" fill="${Y}"/><path d="M24 34V22M19 27l5-5 5 5" stroke="${K}" stroke-width="2.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
     hand: `<svg viewBox="0 0 48 48"><rect x="6" y="10" width="36" height="28" rx="5" fill="${Y}"/><path d="M14 20h20M14 28h12" stroke="${K}" stroke-width="3" stroke-linecap="round"/><circle cx="36" cy="36" r="8" fill="#fff" stroke="${K}" stroke-width="2.6"/><path d="M32.5 36l2.5 2.5 4.5-5" stroke="${K}" stroke-width="2.4" fill="none" stroke-linecap="round"/></svg>`
   };
   document.querySelectorAll('[data-icon]').forEach(el => { el.innerHTML = icons[el.dataset.icon] || ''; });
 
-  // ---------- 히어로 슬라이더 ----------
-  const hero = document.querySelector('.hero');
-  if (hero && hero.querySelector('.slides')) {
-    const slides = [...hero.querySelectorAll('.slide')];
-    const dots = hero.querySelector('.dots');
-    dots.innerHTML = slides.map((_, i) => `<button type="button" aria-label="${i + 1}번째 소개 보기"></button>`).join('');
-    const db = [...dots.children];
-    let cur = 0, timer = null;
-    const show = i => {
-      cur = (i + slides.length) % slides.length;
-      slides.forEach((s, j) => { s.classList.toggle('on', j === cur); s.setAttribute('aria-hidden', j !== cur); s.inert = j !== cur; });
-      db.forEach((d, j) => { d.classList.toggle('on', j === cur); d.setAttribute('aria-current', j === cur); });
-    };
-    const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const play = () => { if (!calm) { clearInterval(timer); timer = setInterval(() => show(cur + 1), 7000); } };
-    const stop = () => clearInterval(timer);
-    db.forEach((d, i) => d.addEventListener('click', () => { show(i); play(); }));
-    hero.querySelector('.pv').addEventListener('click', () => { show(cur - 1); play(); });
-    hero.querySelector('.nx').addEventListener('click', () => { show(cur + 1); play(); });
-    hero.addEventListener('mouseenter', stop); hero.addEventListener('mouseleave', play);
-    hero.addEventListener('focusin', stop); hero.addEventListener('focusout', play);
-    hero.addEventListener('keydown', e => { if (e.key === 'ArrowLeft') { show(cur - 1); } if (e.key === 'ArrowRight') { show(cur + 1); } });
-    show(0); play();
-  }
-
-  // ---------- 포트폴리오 띠 슬라이더 ----------
-  document.querySelectorAll('.pf').forEach(pf => {
-    const track = pf.querySelector('.track');
-    const go = d => track.scrollBy({ left: d * track.clientWidth, behavior: 'smooth' });
-    const wrapAround = d => {
-      const max = track.scrollWidth - track.clientWidth - 2;
-      if (d > 0 && track.scrollLeft >= max) track.scrollTo({ left: 0, behavior: 'smooth' });
-      else if (d < 0 && track.scrollLeft <= 2) track.scrollTo({ left: track.scrollWidth, behavior: 'smooth' });
-      else go(d);
-    };
-    pf.querySelector('.pv')?.addEventListener('click', () => wrapAround(-1));
-    pf.querySelector('.nx')?.addEventListener('click', () => wrapAround(1));
-    track.addEventListener('keydown', e => { if (e.key === 'ArrowLeft') wrapAround(-1); if (e.key === 'ArrowRight') wrapAround(1); });
-  });
-
   // ---------- 나타나기, 숫자 올라가기 ----------
   const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
   if ('IntersectionObserver' in window && !still) {
-    const targets = document.querySelectorAll('[data-rv], .card, .box, .pcard, .feat li, .steps li, .flow li, .tl li, .figs, .ba .side, .nums, .feature .vis, .svcrow, .shotfig');
+    const targets = document.querySelectorAll('[data-rv], .pb, .cap, .box, .pcard, .feat li, .steps li, .flow li, .tl li, .figs, .vals li, .plist li, .valcard, .vm>div, .proc>li, .svcrow, .shotfig');
     const io = new IntersectionObserver(es => es.forEach(e => {
       if (!e.isIntersecting) return;
       e.target.classList.add('in'); io.unobserve(e.target);

@@ -7,10 +7,10 @@
 | 주소 | 파일 |
 | --- | --- |
 | 홈 | public/index.html |
-| 회사 개요 / 대표 인사말 / 대표 경력 / 연혁 | public/about/index.html, greeting.html, ceo.html, history.html |
-| 서비스 | public/services/index.html (#web, #automation, #software) |
-| 포트폴리오 / 노트북 포털 사례 | public/portfolio/index.html, school-laptop.html |
-| 문의 | public/contact/index.html |
+| 회사 개요 / 대표 인사말 / 비전·핵심 가치 / 대표 경력 / 연혁 | public/about/index.html, greeting.html, values.html, ceo.html, history.html |
+| 사업 분야 / 진행 절차 | public/services/index.html (#automation, #system, #saas, #web, #extension, #operation), process.html |
+| 포트폴리오 / 노트북 관리 프로그램 사례 | public/portfolio/index.html, school-laptop.html |
+| 프로젝트 문의 / 자주 묻는 질문 | public/contact/index.html, faq.html |
 | 개인정보 처리방침, 404 | public/privacy.html, public/404.html |
 
 상단 바와 하단은 `public/assets/js/site.js`가 모든 페이지에 그립니다. 메뉴를 바꾸려면 그 파일의 `menu`만 고치면 됩니다.
