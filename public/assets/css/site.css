@@ -570,3 +570,13 @@ button{font:inherit;color:inherit}
 @keyframes lbIn{from{opacity:0}to{opacity:1}}
 .exs{display:flex;flex-direction:column;align-items:flex-start;gap:6px;margin-top:20px}
 .exs .ex{margin-top:0}
+/* v6: 외주 진행 방식, 로고 대신 글자 표시 */
+.howto{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.howto .no{display:inline-block;font-weight:800;color:#a26c00;background:var(--y3);border-radius:8px;padding:3px 10px;font-size:14px;margin-bottom:14px}
+.howto h3{font-size:20px;margin-bottom:10px}
+.howto p{color:var(--ink2);font-size:15.5px;line-height:1.75}
+.howto .price{display:flex;justify-content:space-between;align-items:center;margin-top:18px;padding-top:16px;border-top:1px dashed #d7dae1;color:var(--ink);font-size:15px}
+.howto .price span{font-weight:800;font-size:20px}
+@media(max-width:900px){.howto{grid-template-columns:1fr}}
+.post .av{font-weight:900;font-style:italic;font-size:15px;color:var(--ink);background:var(--y)}
+.post-author .av{font-size:22px}

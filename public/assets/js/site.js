@@ -75,7 +75,7 @@
   const hd = document.createElement('header');
   hd.className = 'hd';
   hd.innerHTML = `<div class="wrap">
-    <a class="logo" href="${u('index.html')}" aria-label="POSTRIX 홈으로"><img src="${u('assets/img/logo.svg')}" alt=""><span>POSTRIX</span></a>
+    <a class="logo" href="${u('index.html')}" aria-label="POSTRIX 홈으로"><span>POSTRIX</span></a>
     <nav aria-label="주요 메뉴" style="margin-left:auto"><ul class="nav" id="nav">${navHtml}<li class="mcta"><a class="btn y arr" href="${u('contact/index.html')}">프로젝트 문의하기</a></li></ul></nav>
     <a class="btn y sm cta" href="${u('contact/index.html')}">문의하기</a>
     <button class="burger" type="button" aria-label="메뉴 열기" aria-controls="nav" aria-expanded="false"><span></span></button>
@@ -106,7 +106,7 @@
   const col = (t, items) => `<div><h4>${t}</h4><ul>${items.map(([l, h]) => `<li><a href="${u(h)}">${l}</a></li>`).join('')}</ul></div>`;
   ft.innerHTML = `<div class="wrap">
     <div class="top">
-      <div class="about"><a class="logo" href="${u('index.html')}"><img src="${u('assets/img/logo.svg')}" alt=""><span>POSTRIX</span></a>
+      <div class="about"><a class="logo" href="${u('index.html')}"><span>POSTRIX</span></a>
         <p>고객의 목소리에 귀 기울이고 신뢰를 지키는 소프트웨어 개발사. 업무 자동화부터 SaaS 개발, 사이트 운영까지 맡습니다.</p></div>
       ${col('회사 소개', [['회사 개요', 'about/index.html'], ['대표 인사말', 'about/greeting.html'], ['비전·핵심 가치', 'about/values.html'], ['연혁', 'about/history.html']])}
       ${col('사업 분야', [...SERVICES.map(([id, l]) => [l, 'services/index.html#' + id]), ['진행 절차', 'services/process.html']])}
@@ -131,7 +131,7 @@
 
   // ---------- 그림 ----------
   const ui = () => `<div class="ui" aria-hidden="true">
-    <div class="sb"><div class="lg"><img src="${u('assets/img/logo.svg')}" alt="">POSTRIX</div><i>홈</i><i class="on">승인 관리</i><i>대여 기록</i><i>노트북 현황</i><i>알림</i></div>
+    <div class="sb"><div class="lg">POSTRIX</div><i>홈</i><i class="on">승인 관리</i><i>대여 기록</i><i>노트북 현황</i><i>알림</i></div>
     <div class="mn">
       <div class="tt">노트북 대여 관리<span>+ 새 승인 3건</span></div>
       <div class="st"><div><small>대여 중</small><b>12</b></div><div><small>승인 대기</small><b>3</b></div><div><small>남은 노트북</small><b>18</b></div></div>
