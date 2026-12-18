@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>학원 관리 서비스 데모, 클래스온 · 포스트릭스</title>
+<meta name="claude:search" content="학원 관리 서비스 데모, 클래스온 프로젝트 소개 글입니다. 블로그 형식으로 프로젝트 정보, 목차, 원장님이 보내 주신 시안 한 장, 시중 학원 관리 서비스부터 공부했어요, 홈: 오늘 학원이 한눈에, 원생과 출결 관리, 과제, 성적, 수강료, 학부모는 알림으로 받아요, 데모지만 진짜처럼 움직여요, 이런 분께 추천해요 순서로 설명하고, 해시태그와 이전·다음 글, 함께 보면 좋은 프로젝트를 보여 줍니다.">
+<meta name="description" content="학원 관리 서비스 데모, 클래스온: 원장님의 시안 한 장으로 원생·출결·성적·수강료·학부모 알림까지 눌러 보는 데모를 만들었어요.">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="../assets/css/site.css?v=20261218e">
+</head>
+<body data-page="portfolio-classon" data-root="../">
+<main>
+<article class="post">
+<header class="post-hd"><div class="nw">
+  <nav class="crumb" aria-label="현재 위치"><a href="../index.html">홈</a><a href="../portfolio/index.html">포트폴리오</a><span>업무용 웹 프로그램</span></nav>
+  <a class="post-cat" href="../portfolio/index.html#system">업무용 웹 프로그램</a>
+  <h1>학원 관리 서비스 데모, 클래스온</h1>
+  <p class="post-sub">원장님의 시안 한 장에서 출발해, 학원의 하루 업무를 모두 눌러 볼 수 있는 데모를 만든 이야기</p>
+  <div class="post-meta"><span class="av"><img src="../assets/img/logo.svg" alt=""></span><b>포스트릭스</b><span>2026. 12. 18.</span><span>읽는 데 4분</span></div>
+</div></header>
+<figure class="post-cover"><img src="../assets/img/work/cl-dashboard.jpg" alt="학원 관리 서비스 데모, 클래스온 대표 화면" loading="lazy" width="1280" height="800"></figure>
+<div class="nw post-body">
+  <div class="post-info"><b class="t">프로젝트 정보</b><dl><dt>고객</dt><dd>인천 지역 어학원 (원장님 요청)</dd><dt>분야</dt><dd>업무용 웹 프로그램 · 학원 관리</dd><dt>기간</dt><dd>2026년 12월</dd><dt>형태</dt><dd>화면 구성 데모 (제안용)</dd><dt>규모</dt><dd>17개 화면, 예시 원생 100명 · 6개 반</dd><dt>사용 기술</dt><dd>HTML, CSS, JavaScript, 브라우저 저장소(localStorage)</dd></dl></div>
+  <nav class="post-toc" aria-label="목차"><b>목차</b><ol><li><a href="#s1">원장님이 보내 주신 시안 한 장</a></li><li><a href="#s2">시중 학원 관리 서비스부터 공부했어요</a></li><li><a href="#s3">홈: 오늘 학원이 한눈에</a></li><li><a href="#s4">원생과 출결 관리</a></li><li><a href="#s5">과제, 성적, 수강료</a></li><li><a href="#s6">학부모는 알림으로 받아요</a></li><li><a href="#s7">데모지만 진짜처럼 움직여요</a></li><li><a href="#s8">이런 분께 추천해요</a></li></ol></nav>
+  <h2 id="s1"><span class="n">01</span>원장님이 보내 주신 시안 한 장</h2><p>시작은 어학원 원장님이 보내 주신 화면 시안이었어요. 원생 관리, 출결, 성적, 수강료, 학부모 알림까지 학원에서 매일 하는 일을 한 곳에서 처리하고 싶다는 내용이었죠.</p><p>그런데 그림만 보고는 실제로 써 보면 어떨지 판단하기 어려워요. 그래서 개발 계약 전에, <strong>직접 눌러 보며 결정할 수 있는 움직이는 데모</strong>부터 만들기로 했어요.</p><blockquote class="post-quote"><p>말로 설명하는 것보다, 한 번 눌러 보시는 게 더 정확해요.</p><cite>포스트릭스가 데모부터 제안하는 이유</cite></blockquote><h2 id="s2"><span class="n">02</span>시중 학원 관리 서비스부터 공부했어요</h2><p>학원 관리는 이미 여러 서비스가 있는 분야예요. 원장님이 익숙한 기능을 빠뜨리지 않도록, 시중 서비스의 <strong>공개 자료</strong>(기능 소개, 사용 가이드, 요금 정책, 앱 설명)를 하나하나 읽고 기능을 표로 정리했어요.</p><p>다만 다른 회사의 화면을 그대로 따라 만들지는 않았어요. 기능 목록은 공개 자료를 기준으로 확인하고, 화면 배치와 디자인은 <strong>원장님의 시안을 기준으로 새로</strong> 설계했어요. 디자인은 원장님과 세 번 다듬어 버건디 사이드바와 둥근 흰 카드로 정했어요.</p><div class="post-note"><b>분석은 기록으로 남겨요</b><p>어떤 자료를 보고 어떤 기능을 반영했는지 반영표로 정리해 함께 전달했어요. 나중에 실제 개발로 넘어갈 때 범위를 정하는 기준이 돼요.</p></div><h2 id="s3"><span class="n">03</span>홈: 오늘 학원이 한눈에</h2><p>로그인하면 가장 먼저 보는 홈 화면에는 원장님이 아침마다 확인하는 숫자를 모았어요. 재원생 수, 최근 7일 출석률, 과제 제출률, 평균 성적이 맨 위에 있고, 그 아래로 학원 운영 현황 그래프와 성적 분포, 빠른 작업 버튼, 공지와 수업 현황, 학부모 알림 현황이 이어져요.</p><figure><img src="../assets/img/work/cl-dashboard.jpg" alt="학원 관리 홈 대시보드" loading="lazy" width="1280" height="800"><figcaption>홈 대시보드: 재원생, 출석률, 과제 제출률, 평균 성적을 한눈에 봐요.</figcaption></figure><h2 id="s4"><span class="n">04</span>원생과 출결 관리</h2><p>수강생 관리에서는 반, 연락처, 출석률, 납부 상태를 한 표에서 보고 검색할 수 있어요. 엑셀로 내려받거나 여러 명을 한꺼번에 등록할 수도 있어요.</p><p>출결은 출석, 지각, 결석, 조퇴, 보강으로 나눠 반별로 집계돼요. 학원 입구에 두는 <strong>데스크 출결 화면</strong>도 만들었어요. 학생이 휴대폰 번호 뒷자리 네 자리를 누르면 출석이 바로 기록돼요.</p><figure class="duo"><img src="../assets/img/work/cl-students.jpg" alt="수강생 관리 화면" loading="lazy" width="1280" height="800"><img src="../assets/img/work/cl-attendance.jpg" alt="출결 관리 화면" loading="lazy" width="1280" height="800"><figcaption>왼쪽은 수강생 관리, 오른쪽은 출결 현황이에요.</figcaption></figure><figure><img src="../assets/img/work/cl-desk.jpg" alt="데스크 출결 키패드 화면" loading="lazy" width="1280" height="800"><figcaption>데스크 출결: 번호 네 자리만 누르면 출석이 기록돼요.</figcaption></figure><h2 id="s5"><span class="n">05</span>과제, 성적, 수강료</h2><p>학습 관리에서는 과제를 등록하고 반별 제출률을 확인해요. 성적 관리에서는 시험별 점수를 입력하면 학생별 누적 성적과 반 평균이 자동으로 계산돼요.</p><p>수강료 화면에서는 청구서를 발행하고, 납부 완료와 미납을 나눠 보고, 미납 학부모에게 안내를 보낼 수 있어요. 숫자를 옮겨 적던 일을 버튼 몇 번으로 줄이는 데 집중했어요.</p><figure class="duo"><img src="../assets/img/work/cl-learning.jpg" alt="과제 관리 화면" loading="lazy" width="1280" height="800"><img src="../assets/img/work/cl-grades.jpg" alt="성적 관리 화면" loading="lazy" width="1280" height="800"><figcaption>왼쪽은 과제 관리, 오른쪽은 성적 관리예요.</figcaption></figure><figure><img src="../assets/img/work/cl-billing.jpg" alt="수강료 관리 화면" loading="lazy" width="1280" height="800"><figcaption>수강료 관리: 청구, 납부, 미납을 한 화면에서 처리해요.</figcaption></figure><h2 id="s6"><span class="n">06</span>학부모는 알림으로 받아요</h2><p>학부모님은 관리 화면에 들어올 필요가 없어요. 출결, 과제, 성적 소식을 메신저 알림처럼 받아 보도록 설계했고, 원장님이 어떻게 보이는지 미리 확인할 수 있게 <strong>학부모 앱 미리보기</strong> 화면을 넣었어요.</p><figure><img src="../assets/img/work/cl-parent.jpg" alt="학부모 앱 미리보기 화면" loading="lazy" width="1280" height="800"><figcaption>학부모 앱 미리보기: 학부모님이 받는 알림을 그대로 확인해요.</figcaption></figure><h2 id="s7"><span class="n">07</span>데모지만 진짜처럼 움직여요</h2><ul class="post-check"><li>서버 없이 브라우저에서만 동작해서, 링크 하나로 바로 열어 볼 수 있어요.</li><li>학생 등록, 출석 체크, 성적 입력처럼 바꾼 내용이 그 브라우저에 저장돼요.</li><li>원생 100명, 6개 반, 6주치 출결, 과제 21건, 시험 5회, 2개월치 청구서를 예시 데이터로 넣었어요.</li><li>설정에서 버튼 하나로 처음 상태로 되돌릴 수 있어요.</li></ul><p>원장님은 데모를 직접 눌러 보며 필요한 기능과 빼도 되는 기능을 고르실 수 있어요. 화면이 정해지면 로그인, 데이터베이스, 알림톡 연동을 붙여 실제 서비스로 개발하게 돼요.</p><div class="post-note"><b>학원 이름과 로고는 가렸어요</b><p>이 글의 화면은 공개 전 동의를 받기 위해 학원 이름과 로고를 가린 버전이에요. 화면 속 학생 이름과 연락처, 점수는 모두 예시 데이터예요.</p></div><h2 id="s8"><span class="n">08</span>이런 분께 추천해요</h2><ul class="post-check"><li>학원, 교습소, 공부방처럼 <strong>원생과 출결, 수강료</strong>를 엑셀과 메신저로 관리하는 곳</li><li>기성 서비스가 우리 운영 방식과 맞지 않아 <strong>필요한 기능만</strong> 갖춘 프로그램을 원하는 곳</li><li>개발을 맡기기 전에 <strong>눌러 볼 수 있는 시안</strong>으로 먼저 확인하고 싶은 곳</li></ul>
+  <div class="post-tags"><span>#학원관리</span><span>#업무용웹프로그램</span><span>#출결관리</span><span>#수강료관리</span><span>#데모</span><span>#시안</span></div>
+  <div class="post-author">
+    <span class="av"><img src="../assets/img/logo.svg" alt=""></span>
+    <div><b>포스트릭스 POSTRIX</b><p>고객의 이야기를 듣고 소프트웨어로 해결하는 개발사예요. 이 글과 비슷한 고민이 있다면 편하게 이야기해 주세요.</p></div>
+    <div class="acts"><a class="btn d arr" href="../contact/index.html">프로젝트 문의</a><a class="btn o" href="../services/index.html#system">이 분야 자세히 보기</a></div>
+  </div>
+  <nav class="post-nav" aria-label="이전 글, 다음 글"><a class="prev" href="../portfolio/school-laptop.html"><small>이전 글</small><b>학교 노트북 대여·관리 프로그램</b></a><a class="next" href="../portfolio/synccareer.html"><small>다음 글</small><b>SyncCareer, 경험을 증거로 남기는 커리어 플랫폼</b></a></nav>
+</div>
+</article>
+<section class="sec alt"><div class="wrap">
+  <div class="sh row"><div><p class="eyebrow">MORE PROJECTS</p><h2 class="h2">함께 보면 좋은 프로젝트</h2></div><a class="btn o arr" href="../portfolio/index.html">포트폴리오 전체 보기</a></div>
+  <div class="pfgrid three">
+    <a class="pcard" data-cat="system" href="../portfolio/school-laptop.html">
+      <div class="img photo"><img src="../assets/img/portal-records.jpg" alt="" loading="lazy" width="1280" height="628"></div>
+      <div class="body"><span class="tag" style="font-size:12.5px;font-weight:800;background:var(--ink);color:var(--y);padding:4px 10px;border-radius:6px">업무용 웹 프로그램</span><h3>학교 노트북 대여·관리 프로그램</h3><p>종이 관리 대장과 메신저 신청을, 신청부터 반납까지 기록이 남는 웹 프로그램으로 옮겼어요.</p><span class="meta">인천 소재 고등학교 · 2026 · 납품</span></div>
+    </a>
+    <a class="pcard" data-cat="saas" href="../portfolio/synccareer.html">
+      <div class="img photo"><img src="../assets/img/work/sc-home.jpg" alt="" loading="lazy" width="1280" height="800"></div>
+      <div class="body"><span class="tag" style="font-size:12.5px;font-weight:800;background:var(--ink);color:var(--y);padding:4px 10px;border-radius:6px">SaaS 개발</span><h3>SyncCareer, 경험을 증거로 남기는 커리어 플랫폼</h3><p>직무 시뮬레이션과 펠로우십의 수행 과정을 기록하고, 증거 기반 수료증을 발급하는 SaaS예요.</p><span class="meta">자체 서비스 · 2026 · 개발 중</span></div>
+    </a>
+    <a class="pcard" data-cat="saas" href="../portfolio/ai-workforce.html">
+      <div class="img photo"><img src="../assets/img/work/awp-canvas.jpg" alt="" loading="lazy" width="1280" height="582"></div>
+      <div class="body"><span class="tag" style="font-size:12.5px;font-weight:800;background:var(--ink);color:var(--y);padding:4px 10px;border-radius:6px">SaaS 개발</span><h3>AI 워크포스, AI 직원으로 팀을 꾸리는 플랫폼</h3><p>역할과 지식을 가진 AI 직원을 만들고, 캔버스에서 이어 하나의 팀처럼 일하게 하는 오픈소스 실험이에요.</p><span class="meta">오픈소스 · 2026 · GitHub 공개</span></div>
+    </a>
+  </div>
+</div></section>
+<section class="sec tight"><div class="wrap"><div class="cta-strip">
+  <img src="../assets/img/logo.svg" alt="">
+  <div><h3>어떤 일이든, 먼저 이야기를 들려주세요.</h3><p>지금의 고민을 알려 주시면 빠르게 답변드리겠습니다.</p></div>
+  <a class="btn y arr" href="../contact/index.html">문의하기</a>
+</div></div></section>
+</main>
+<script src="../assets/js/site.js?v=20261218e"></script>
+</body>
+</html>

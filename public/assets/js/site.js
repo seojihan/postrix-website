@@ -28,6 +28,19 @@
     ['operation', '사이트 운영·관리']
   ];
 
+  // 대표 프로젝트 (메뉴와 하단에 함께 쓰입니다)
+  const PROJECTS = [
+    ['school-laptop', '학교 노트북 대여·관리 프로그램'],
+    ['classon', '학원 관리 서비스 데모'],
+    ['synccareer', 'SyncCareer 커리어 플랫폼'],
+    ['ai-workforce', 'AI 워크포스 플랫폼'],
+    ['bidradar', '공공 입찰 정보 자동화'],
+    ['cinebom', '씨네봄 홈페이지·모집 사이트'],
+    ['burger-hero', '버거히어로 홍보 페이지'],
+    ['postrix-extension', 'Postrix 확장 프로그램'],
+    ['consoleai', 'ConsoleAI 개발자 도구']
+  ];
+
   // ---------- 상단 바 ----------
   const menu = [
     { key: 'home', label: '홈', href: 'index.html' },
@@ -35,7 +48,6 @@
       ['about', '회사 개요', 'about/index.html'],
       ['about-greeting', '대표 인사말', 'about/greeting.html'],
       ['about-values', '비전·핵심 가치', 'about/values.html'],
-      ['about-ceo', '대표 경력', 'about/ceo.html'],
       ['about-history', '연혁', 'about/history.html']
     ]},
     { key: 'services', label: '사업 분야', items: [
@@ -43,7 +55,10 @@
       ...SERVICES.map(([id, l]) => ['', l, 'services/index.html#' + id]),
       ['services-process', '진행 절차', 'services/process.html']
     ]},
-    { key: 'portfolio', label: '포트폴리오', href: 'portfolio/index.html' },
+    { key: 'portfolio', label: '포트폴리오', items: [
+      ['portfolio', '전체 프로젝트', 'portfolio/index.html'],
+      ...PROJECTS.map(([id, l]) => ['portfolio-' + id, l, 'portfolio/' + id + '.html'])
+    ]},
     { key: 'contact', label: '고객 지원', items: [
       ['contact', '프로젝트 문의', 'contact/index.html'],
       ['contact-faq', '자주 묻는 질문', 'contact/faq.html']
@@ -93,9 +108,9 @@
     <div class="top">
       <div class="about"><a class="logo" href="${u('index.html')}"><img src="${u('assets/img/logo.svg')}" alt=""><span>POSTRIX</span></a>
         <p>고객의 목소리에 귀 기울이고 신뢰를 지키는 소프트웨어 개발사. 업무 자동화부터 SaaS 개발, 사이트 운영까지 맡습니다.</p></div>
-      ${col('회사 소개', [['회사 개요', 'about/index.html'], ['대표 인사말', 'about/greeting.html'], ['비전·핵심 가치', 'about/values.html'], ['대표 경력', 'about/ceo.html'], ['연혁', 'about/history.html']])}
+      ${col('회사 소개', [['회사 개요', 'about/index.html'], ['대표 인사말', 'about/greeting.html'], ['비전·핵심 가치', 'about/values.html'], ['연혁', 'about/history.html']])}
       ${col('사업 분야', [...SERVICES.map(([id, l]) => [l, 'services/index.html#' + id]), ['진행 절차', 'services/process.html']])}
-      ${col('포트폴리오', [['전체 프로젝트', 'portfolio/index.html'], ['학교 노트북 대여·관리 프로그램', 'portfolio/school-laptop.html'], ['포스트릭스 공식 홈페이지', 'portfolio/index.html#homepage']])}
+      ${col('포트폴리오', [['전체 프로젝트', 'portfolio/index.html'], ...PROJECTS.slice(0, 6).map(([id, l]) => [l, 'portfolio/' + id + '.html'])])}
       ${col('고객 지원', [['프로젝트 문의', 'contact/index.html'], ['자주 묻는 질문', 'contact/faq.html'], ['개인정보 처리방침', 'privacy.html']])}
     </div>
     <div class="bot">
@@ -129,6 +144,83 @@
     </div></div>`;
 
   document.querySelectorAll('[data-ui]').forEach(el => { el.innerHTML = ui(); });
+
+  // n8n 워크플로 그림 (공공 입찰 정보 자동화)
+  const G = {
+    clock: '<circle r="16"/><path d="M0-9V0l7 5"/>',
+    list: '<path d="M-14-10h28M-14 0h28M-14 10h18"/>',
+    api: '<circle r="3.5" fill="#fff" stroke="none"/><path d="M-9-9a13 13 0 0 0 0 18M9-9a13 13 0 0 1 0 18M-15-15a21 21 0 0 0 0 30M15-15a21 21 0 0 1 0 30"/>',
+    code: '<path d="M-7-12l-10 12 10 12M7-12l10 12-10 12"/>',
+    db: '<ellipse cy="-10" rx="14" ry="5"/><path d="M-14-10v20c0 3 6 5 14 5s14-2 14-5v-20M-14 0c0 3 6 5 14 5s14-2 14-5"/>',
+    ai: '<path d="M0-17C2-5 5-2 17 0 5 2 2 5 0 17-2 5-5 2-17 0-5-2-2-5 0-17z" fill="#fff" stroke="none"/>',
+    doc: '<path d="M-11-16h14l9 9v23h-23zM3-16v9h9"/>',
+    mail: '<rect x="-16" y="-11" width="32" height="22" rx="3"/><path d="M-15-9l15 11 15-11"/>',
+    check: '<path d="M-12 1l8 8 16-17"/>'
+  };
+  const NODES = [
+    ['clock', '#ff6d5a', '일정 실행', '하루 네 번 자동'], ['list', '#3ecf8e', '키워드 불러오기', 'Supabase'], ['api', '#5b8cff', '나라장터 API', '5가지 정보 동시 조회'],
+    ['code', '#6b7488', '응답 합치기', '공고 한 건으로 정리'], ['db', '#3ecf8e', '공고 저장', 'Supabase'], ['ai', '#8b6cff', 'Gemini 분석', '공고문과 교차 검증', 1],
+    ['doc', '#e0a400', 'PDF 보고서', 'Google Drive'], ['mail', '#ea4335', '메일 발송', 'Gmail'], ['check', '#3ecf8e', '발송 완료 표시', 'Supabase']
+  ];
+  const flow = () => {
+    const X = [80, 490, 900], Y = [130, 360, 590];
+    let lines = '', nodes = '';
+    NODES.forEach(([g, c, t, sub, hi], i) => {
+      const x = X[i % 3], y = Y[Math.floor(i / 3)];
+      if (i % 3 < 2) lines += `<path d="M${x + 300} ${y + 52}H${x + 410}"/><circle cx="${x + 300}" cy="${y + 52}" r="6"/><circle cx="${x + 410}" cy="${y + 52}" r="6"/>`;
+      else if (i < 8) lines += `<path d="M${x + 150} ${y + 104}C${x + 150} ${y + 180} 230 ${y + 150} 230 ${y + 230}"/><circle cx="${x + 150}" cy="${y + 104}" r="6"/><circle cx="230" cy="${y + 230}" r="6"/>`;
+      nodes += `<g transform="translate(${x} ${y})"><rect width="300" height="104" rx="18" fill="#171d2b" stroke="${hi ? '#ffc928' : '#2c3548'}" stroke-width="${hi ? 3 : 1.5}"/><rect x="20" y="22" width="60" height="60" rx="14" fill="${c}"/><g transform="translate(50 52)" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round">${G[g]}</g><text x="98" y="48" fill="#fff" font-size="24" font-weight="800">${t}</text><text x="98" y="78" fill="#8d95a6" font-size="17">${sub}</text></g>`;
+    });
+    return `<svg viewBox="0 0 1280 800" role="img" aria-label="일정 실행부터 나라장터 API 조회, Gemini 분석, 메일 발송까지 이어지는 n8n 워크플로" style="font-family:inherit">
+      <defs><pattern id="dots" width="28" height="28" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.6" fill="#252d3f"/></pattern></defs>
+      <rect width="1280" height="800" fill="#0f1420"/><rect width="1280" height="800" fill="url(#dots)"/>
+      <text x="80" y="76" fill="#fff" font-size="26" font-weight="800">BidRadar AI</text>
+      <rect x="248" y="50" width="150" height="36" rx="18" fill="rgba(255,201,40,.14)"/><text x="323" y="75" fill="#ffc928" font-size="17" font-weight="700" text-anchor="middle">n8n 워크플로</text>
+      <text x="1200" y="76" fill="#8d95a6" font-size="18" text-anchor="end">매일 01 · 08 · 12 · 19시</text>
+      <g fill="none" stroke="#4b5568" stroke-width="3">${lines}</g><g fill="#4b5568">${lines.match(/<circle[^>]*>/g).join('')}</g>
+      ${nodes}
+      <text x="80" y="752" fill="#8d95a6" font-size="18">아침 8시에는 모은 공고를 분석한 보고서를 PDF로 만들어 메일로 보냅니다</text>
+    </svg>`;
+  };
+  document.querySelectorAll('[data-art="bidradar"]').forEach(el => { el.innerHTML = flow(); });
+
+  // 포트폴리오 분류 버튼
+  document.querySelectorAll('.pffilter').forEach(bar => {
+    const cards = [...document.querySelectorAll('[data-cat]')];
+    bar.addEventListener('click', e => {
+      const b = e.target.closest('button');
+      if (!b) return;
+      bar.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b));
+      const f = b.dataset.f;
+      cards.forEach(c => { c.hidden = f !== 'all' && c.dataset.cat !== f; });
+    });
+    const pick = () => { const h = location.hash.slice(1); const b = h && bar.querySelector(`button[data-f="${h}"]`); if (b) b.click(); };
+    addEventListener('hashchange', pick); pick();
+  });
+
+  // 블로그형 글: 사진 크게 보기
+  document.querySelectorAll('.post-body figure img, .post-cover img').forEach(img => {
+    img.tabIndex = 0; img.title = '눌러서 크게 보기';
+    const open = () => {
+      const d = document.createElement('div'); d.className = 'lb'; d.setAttribute('role', 'dialog'); d.setAttribute('aria-label', img.alt || '사진 크게 보기');
+      d.innerHTML = `<img src="${img.currentSrc || img.src}" alt="${img.alt}"><button type="button" aria-label="닫기">×</button>`;
+      const close = () => { d.remove(); removeEventListener('keydown', esc); img.focus(); };
+      const esc = e => { if (e.key === 'Escape') close(); };
+      d.addEventListener('click', close); addEventListener('keydown', esc);
+      document.body.appendChild(d); d.querySelector('button').focus();
+    };
+    img.addEventListener('click', open);
+    img.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(); } });
+  });
+
+  // 블로그형 글: 읽기 진행 막대
+  if (document.querySelector('.post')) {
+    const bar = document.createElement('div'); bar.className = 'readbar'; bar.setAttribute('aria-hidden', 'true');
+    document.body.appendChild(bar);
+    const body = document.querySelector('.post-body');
+    const upd = () => { const r = body.getBoundingClientRect(); const t = Math.min(1, Math.max(0, (innerHeight * .35 - r.top) / r.height)); bar.style.transform = `scaleX(${t})`; };
+    addEventListener('scroll', upd, { passive: true }); addEventListener('resize', upd); upd();
+  }
 
   // 아이콘 (노란색)
   const Y = '#ffc928', K = '#1b1b1f';

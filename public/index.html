@@ -10,7 +10,7 @@
 <meta property="og:description" content="고객의 문제를 듣고, 소프트웨어로 해결합니다.">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link rel="stylesheet" href="assets/css/site.css?v=20261218c">
+<link rel="stylesheet" href="assets/css/site.css?v=20261218e">
 </head>
 <body data-page="home" data-root="">
 <main>
@@ -142,19 +142,38 @@
   </div>
 </section>
 
-<section class="sec">
-  <div class="wrap projects">
-    <div>
-      <span class="pill">프로젝트</span>
-      <h2 class="h2" style="margin-bottom:14px">포스트릭스가<br>맡아 온 일</h2>
-      <p class="lead">규모와 상관없이, 맡은 일은 기획부터 납품과 관리까지 끝까지 책임집니다.</p>
-      <div class="btns"><a class="btn d arr" href="portfolio/index.html">포트폴리오 전체 보기</a></div>
+<section class="sec" id="projects">
+  <div class="wrap">
+    <div class="sh row">
+      <div><span class="pill">프로젝트</span><h2 class="h2" style="margin-top:14px">포스트릭스가 맡아 온 일</h2><p class="lead" style="margin-top:12px">규모와 상관없이, 맡은 일은 기획부터 납품과 관리까지 끝까지 책임집니다.</p></div>
+      <a class="btn d arr" href="portfolio/index.html">포트폴리오 전체 보기</a>
     </div>
-    <ul class="plist">
-      <li><a href="portfolio/school-laptop.html"><div><span class="tg">업무용 웹 프로그램 · 납품</span><b>학교 노트북 대여·관리 프로그램</b><small>인천 소재 고등학교 · 2026</small></div><span class="ar" aria-hidden="true"></span></a></li>
-      <li><a href="portfolio/index.html#homepage"><div><span class="tg">홈페이지 · 자체 프로젝트</span><b>포스트릭스 공식 홈페이지</b><small>POSTRIX · 2026</small></div><span class="ar" aria-hidden="true"></span></a></li>
-      <li><a href="contact/index.html"><div><span class="tg">함께 만들 프로젝트</span><b>다음 프로젝트는 여러분의 업무입니다</b><small>작은 자동화부터 SaaS까지 편하게 이야기해 주세요</small></div><span class="ar" aria-hidden="true"></span></a></li>
-    </ul>
+    <div class="pfgrid three">
+    <a class="pcard" data-cat="system" href="portfolio/school-laptop.html">
+      <div class="img photo"><img src="assets/img/portal-records.jpg" alt="" loading="lazy" width="1280" height="628"></div>
+      <div class="body"><span class="tag" style="font-size:12.5px;font-weight:800;background:var(--ink);color:var(--y);padding:4px 10px;border-radius:6px">업무용 웹 프로그램</span><h3>학교 노트북 대여·관리 프로그램</h3><p>종이 관리 대장과 메신저 신청을, 신청부터 반납까지 기록이 남는 웹 프로그램으로 옮겼어요.</p><span class="meta">인천 소재 고등학교 · 2026 · 납품</span></div>
+    </a>
+    <a class="pcard" data-cat="system" href="portfolio/classon.html">
+      <div class="img photo"><img src="assets/img/work/cl-dashboard.jpg" alt="" loading="lazy" width="1280" height="800"></div>
+      <div class="body"><span class="tag" style="font-size:12.5px;font-weight:800;background:var(--ink);color:var(--y);padding:4px 10px;border-radius:6px">업무용 웹 프로그램</span><h3>학원 관리 서비스 데모, 클래스온</h3><p>원장님의 시안 한 장으로 원생·출결·성적·수강료·학부모 알림까지 눌러 보는 데모를 만들었어요.</p><span class="meta">인천 지역 어학원 · 2026 · 데모</span></div>
+    </a>
+    <a class="pcard" data-cat="saas" href="portfolio/synccareer.html">
+      <div class="img photo"><img src="assets/img/work/sc-home.jpg" alt="" loading="lazy" width="1280" height="800"></div>
+      <div class="body"><span class="tag" style="font-size:12.5px;font-weight:800;background:var(--ink);color:var(--y);padding:4px 10px;border-radius:6px">SaaS 개발</span><h3>SyncCareer, 경험을 증거로 남기는 커리어 플랫폼</h3><p>직무 시뮬레이션과 펠로우십의 수행 과정을 기록하고, 증거 기반 수료증을 발급하는 SaaS예요.</p><span class="meta">자체 서비스 · 2026 · 개발 중</span></div>
+    </a>
+    <a class="pcard" data-cat="automation" href="portfolio/bidradar.html">
+      <div class="img"><div data-art="bidradar"></div></div>
+      <div class="body"><span class="tag" style="font-size:12.5px;font-weight:800;background:var(--ink);color:var(--y);padding:4px 10px;border-radius:6px">업무 자동화</span><h3>BidRadar AI, 공공 입찰 공고 자동 수집과 분석</h3><p>나라장터 공고를 하루 네 번 모아 AI가 분석한 보고서를 메일로 보내는 업무 자동화예요.</p><span class="meta">n8n 워크플로 · 2026 · 자체 개발</span></div>
+    </a>
+    <a class="pcard" data-cat="web" href="portfolio/cinebom.html">
+      <div class="img photo"><img src="assets/img/work/cine-home.jpg" alt="" loading="lazy" width="1280" height="800"></div>
+      <div class="body"><span class="tag" style="font-size:12.5px;font-weight:800;background:var(--ink);color:var(--y);padding:4px 10px;border-radius:6px">홈페이지·광고 페이지</span><h3>씨네봄 회사 홈페이지와 감독·평론가 모집 사이트</h3><p>판권 마켓을 갖춘 네 개 언어 홈페이지와, 지원서가 자동으로 접수되는 모집 사이트예요.</p><span class="meta">씨네봄 · 2026 · 4개 언어</span></div>
+    </a>
+    <a class="pcard" data-cat="extension" href="portfolio/postrix-extension.html">
+      <div class="img photo"><img src="assets/img/work/ext-desktop.jpg" alt="" loading="lazy" width="1280" height="800"></div>
+      <div class="body"><span class="tag" style="font-size:12.5px;font-weight:800;background:var(--ink);color:var(--y);padding:4px 10px;border-radius:6px">확장 프로그램</span><h3>Postrix 브라우저 확장 프로그램</h3><p>필요한 화면만 오려 사이드 패널과 새 탭에 붙여 두고, 공부한 글을 노트로 모으는 확장 프로그램이에요.</p><span class="meta">Microsoft Edge 추가 기능 · 2026 · 자체 서비스</span></div>
+    </a>
+    </div>
   </div>
 </section>
 
@@ -168,6 +187,6 @@
 </section>
 
 </main>
-<script src="assets/js/site.js?v=20261218c"></script>
+<script src="assets/js/site.js?v=20261218e"></script>
 </body>
 </html>
