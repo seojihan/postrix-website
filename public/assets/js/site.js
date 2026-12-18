@@ -48,9 +48,8 @@
   hd.className = 'hd';
   hd.innerHTML = `<div class="wrap">
     <a class="logo" href="${u('index.html')}" aria-label="POSTRIX 홈으로"><img src="${u('assets/img/logo.svg')}" alt=""><span>POSTRIX</span></a>
-    <span class="bar"></span>
-    <nav aria-label="주요 메뉴"><ul class="nav" id="nav">${navHtml}<li class="mcta"><a class="btn d arr" href="${u('contact/index.html')}">문의하기</a></li></ul></nav>
-    <a class="btn d sm arr cta" href="${u('contact/index.html')}">문의하기</a>
+    <nav aria-label="주요 메뉴" style="margin-left:auto"><ul class="nav" id="nav">${navHtml}<li class="mcta"><a class="btn y arr" href="${u('contact/index.html')}">프로젝트 문의하기</a></li></ul></nav>
+    <a class="btn y sm cta" href="${u('contact/index.html')}">문의하기</a>
     <button class="burger" type="button" aria-label="메뉴 열기" aria-controls="nav" aria-expanded="false"><span></span></button>
   </div>`;
   document.body.prepend(hd);
@@ -76,17 +75,26 @@
   // ---------- 하단 ----------
   const ft = document.createElement('footer');
   ft.className = 'ft';
+  const col = (t, items) => `<div><h4>${t}</h4><ul>${items.map(([l, h]) => `<li><a href="${u(h)}">${l}</a></li>`).join('')}</ul></div>`;
   ft.innerHTML = `<div class="wrap">
-    <a class="logo" href="${u('index.html')}"><img src="${u('assets/img/logo.svg')}" alt=""><span>POSTRIX BETA</span></a>
-    <dl>
-      <div><dt>상호</dt><dd>${CONFIG.name}</dd></div>
-      <div><dt>대표</dt><dd>${CONFIG.ceo}</dd></div>
-      <div><dt>사업자등록번호</dt><dd>${val(CONFIG.bizNo)}</dd></div>
-      <div><dt>사업장 주소</dt><dd>${val(CONFIG.address)}</dd></div>
-      <div><dt>이메일</dt><dd>${val(CONFIG.email)}</dd></div>
-    </dl>
-    <div class="links"><a href="${u('privacy.html')}">개인정보 처리방침</a><a href="${u('contact/index.html')}">문의하기</a></div>
-    <p class="copy">© 2026 POSTRIX. All rights reserved.</p>
+    <div class="top">
+      <div class="about"><a class="logo" href="${u('index.html')}"><img src="${u('assets/img/logo.svg')}" alt=""><span>POSTRIX</span></a>
+        <p>학교와 기관의 반복 업무를 웹으로 옮기는 소프트웨어 개발사. 상담부터 개발, 인수인계까지 끝까지 책임집니다.</p></div>
+      ${col('회사 소개', [['회사 개요', 'about/index.html'], ['대표 인사말', 'about/greeting.html'], ['대표 경력', 'about/ceo.html'], ['연혁', 'about/history.html']])}
+      ${col('서비스', [['웹사이트 제작', 'services/index.html#web'], ['업무 자동화 시스템', 'services/index.html#automation'], ['응용 소프트웨어 개발', 'services/index.html#software']])}
+      ${col('포트폴리오', [['전체 사례', 'portfolio/index.html'], ['노트북 대여·관리 포털', 'portfolio/school-laptop.html']])}
+      ${col('문의', [['프로젝트 문의', 'contact/index.html'], ['개인정보 처리방침', 'privacy.html']])}
+    </div>
+    <div class="bot">
+      <dl>
+        <div><dt>상호</dt><dd>${CONFIG.name}</dd></div>
+        <div><dt>대표</dt><dd>${CONFIG.ceo}</dd></div>
+        <div><dt>사업자등록번호</dt><dd>${val(CONFIG.bizNo)}</dd></div>
+        <div><dt>주소</dt><dd>${val(CONFIG.address)}</dd></div>
+        <div><dt>이메일</dt><dd>${val(CONFIG.email)}</dd></div>
+      </dl>
+      <p class="copy"><span>© 2026 POSTRIX. All rights reserved.</span><a href="${u('privacy.html')}">개인정보 처리방침</a></p>
+    </div>
   </div>`;
   document.body.append(ft);
 
@@ -95,9 +103,9 @@
 
   // ---------- 그림 ----------
   const ui = () => `<div class="ui" aria-hidden="true">
-    <div class="sb"><img src="${u('assets/img/logo.svg')}" alt=""><i></i><i></i><i></i><i></i><i></i></div>
+    <div class="sb"><div class="lg"><img src="${u('assets/img/logo.svg')}" alt="">POSTRIX</div><i>홈</i><i class="on">승인 관리</i><i>대여 기록</i><i>노트북 현황</i><i>알림</i></div>
     <div class="mn">
-      <div class="tt">노트북 대여 관리</div>
+      <div class="tt">노트북 대여 관리<span>+ 새 승인 3건</span></div>
       <div class="st"><div><small>대여 중</small><b>12</b></div><div><small>승인 대기</small><b>3</b></div><div><small>남은 노트북</small><b>18</b></div></div>
       <table><thead><tr><th>신청자</th><th>기기</th><th>대여 기간</th><th>상태</th></tr></thead><tbody>
         <tr><td>김○○</td><td>12번</td><td>12.15 ~ 12.18</td><td><span class="chip">대여 중</span></td></tr>
@@ -131,7 +139,15 @@
     <circle cx="210" cy="172" r="12" stroke="#fff" stroke-width="5" fill="none"/><path d="M219 181l10 10" stroke="#fff" stroke-width="5" stroke-linecap="round"/>
   </svg>`;
 
+  const mui = () => `<div class="mui" aria-hidden="true">
+    <div class="top">POSTRIX<i></i></div>
+    <h5>내 대여</h5>
+    <div class="card"><small>대여 중인 노트북</small><b>12번</b><small>반납 예정 12월 18일</small><span>반납 신청</span></div>
+    <div class="row"><div><b>교과 대여</b><small>3~4교시</small></div><span class="chip">승인</span></div>
+    <div class="row"><div><b>가정 대여</b><small>12.22 ~ 12.26</small></div><span class="chip w">대기</span></div>
+  </div>`;
   document.querySelectorAll('[data-ui]').forEach(el => { el.innerHTML = ui(); });
+  document.querySelectorAll('[data-ui-m]').forEach(el => { el.innerHTML = mui(); });
   document.querySelectorAll('[data-folder]').forEach(el => { el.innerHTML = folder; });
 
   // 아이콘 (노란색)
@@ -153,7 +169,7 @@
 
   // ---------- 히어로 슬라이더 ----------
   const hero = document.querySelector('.hero');
-  if (hero) {
+  if (hero && hero.querySelector('.slides')) {
     const slides = [...hero.querySelectorAll('.slide')];
     const dots = hero.querySelector('.dots');
     dots.innerHTML = slides.map((_, i) => `<button type="button" aria-label="${i + 1}번째 소개 보기"></button>`).join('');
@@ -164,8 +180,8 @@
       slides.forEach((s, j) => { s.classList.toggle('on', j === cur); s.setAttribute('aria-hidden', j !== cur); s.inert = j !== cur; });
       db.forEach((d, j) => { d.classList.toggle('on', j === cur); d.setAttribute('aria-current', j === cur); });
     };
-    const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const play = () => { if (!still) { clearInterval(timer); timer = setInterval(() => show(cur + 1), 7000); } };
+    const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const play = () => { if (!calm) { clearInterval(timer); timer = setInterval(() => show(cur + 1), 7000); } };
     const stop = () => clearInterval(timer);
     db.forEach((d, i) => d.addEventListener('click', () => { show(i); play(); }));
     hero.querySelector('.pv').addEventListener('click', () => { show(cur - 1); play(); });
@@ -190,6 +206,34 @@
     pf.querySelector('.nx')?.addEventListener('click', () => wrapAround(1));
     track.addEventListener('keydown', e => { if (e.key === 'ArrowLeft') wrapAround(-1); if (e.key === 'ArrowRight') wrapAround(1); });
   });
+
+  // ---------- 나타나기, 숫자 올라가기 ----------
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if ('IntersectionObserver' in window && !still) {
+    const targets = document.querySelectorAll('[data-rv], .card, .box, .pcard, .feat li, .steps li, .flow li, .tl li, .figs, .ba .side, .nums, .feature .vis, .svcrow, .shotfig');
+    const io = new IntersectionObserver(es => es.forEach(e => {
+      if (!e.isIntersecting) return;
+      e.target.classList.add('in'); io.unobserve(e.target);
+    }), { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
+    targets.forEach((el, i) => {
+      el.classList.add('rv');
+      const sib = el.parentElement ? [...el.parentElement.children].indexOf(el) : 0;
+      el.style.transitionDelay = Math.min(sib, 5) * 70 + 'ms';
+      io.observe(el);
+    });
+    const counter = new IntersectionObserver(es => es.forEach(e => {
+      if (!e.isIntersecting) return;
+      counter.unobserve(e.target);
+      const el = e.target, end = Number(el.dataset.count), unit = el.querySelector('span'), t0 = performance.now();
+      const step = now => {
+        const k = Math.min((now - t0) / 1200, 1), v = Math.round(end * (1 - (1 - k) ** 3));
+        el.firstChild.nodeValue = String(v);
+        if (k < 1) requestAnimationFrame(step);
+      };
+      if (unit !== null || el.firstChild) requestAnimationFrame(step);
+    }), { threshold: 0.4 });
+    document.querySelectorAll('[data-count]').forEach(el => counter.observe(el));
+  }
 
   // ---------- 문의 양식 ----------
   const form = document.getElementById('inquiry');

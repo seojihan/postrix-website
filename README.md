@@ -23,6 +23,8 @@
 
 ## 확인과 배포
 
+- GitHub Pages: `main`에 올리면 `.github/workflows/pages.yml`이 `public` 폴더를 https://seojihan.github.io/postrix-website/ 에 배포합니다. 저장소 Settings → Pages의 Source가 GitHub Actions여야 합니다.
+- 404.html은 GitHub Pages 주소(`/postrix-website/`) 기준으로 경로가 적혀 있습니다. 자체 도메인을 연결하면 `/postrix-website/`를 `/`로 바꾸세요.
 - 미리보기: `npx serve public`
 - Cloudflare Workers: `npx wrangler deploy` (wrangler.jsonc 사용, 없는 주소는 404.html)
 - Vercel: 루트 디렉터리를 `public`으로 지정
