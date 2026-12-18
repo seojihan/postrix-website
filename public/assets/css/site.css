@@ -684,3 +684,13 @@ a.stk.n:hover{box-shadow:5px 7px 0 var(--yd)}
 @media(max-width:860px){.story-steps{grid-template-columns:minmax(0,1fr)}.story-steps li:not(:last-child)::after{right:auto;left:50%;top:auto;bottom:-16px;transform:translateX(-50%) rotate(135deg)}}
 .idea-note{margin-top:24px;padding:16px 18px;background:#fff;border-radius:14px;border:1.5px dashed rgba(17,19,24,.35);color:var(--ink2);font-size:15.5px;line-height:1.65}
 .idea-note b{color:var(--ink)}
+/* v11 greeting: stacked layout */
+.greet-top,.greet-body{max-width:780px;margin-inline:auto}
+.greet-top{display:flex;align-items:flex-end;justify-content:space-between;gap:24px 40px;flex-wrap:wrap;padding-bottom:36px;margin-bottom:44px;border-bottom:1px solid var(--line)}
+.greet-top .quote{margin:0}
+.greet-who{display:flex;align-items:center;gap:16px}
+.greet-who .avatar{width:64px;border-radius:16px;font-size:28px;box-shadow:none}
+.greet-who b{display:block;font-size:18px;color:var(--ink)}
+.greet-who p{color:var(--muted);font-size:15px}
+.greet-body{max-width:780px}
+@media(max-width:640px){.greet-top{padding-bottom:28px;margin-bottom:32px}.greet-who .avatar{width:56px;font-size:24px}}
