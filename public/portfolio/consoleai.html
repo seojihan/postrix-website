@@ -8,7 +8,7 @@
 <meta name="description" content="ConsoleAI, 개발자 콘솔 속 AI 디버깅 도우미: 에러를 복사해 AI 창에 붙여 넣는 대신, 개발자 도구 콘솔에서 바로 물어보는 크롬 확장 프로그램이에요.">
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link rel="stylesheet" href="../assets/css/site.css?v=20261218j">
+<link rel="stylesheet" href="../assets/css/site.css?v=20261218l">
 </head>
 <body data-page="portfolio-consoleai" data-root="../">
 <main>
@@ -18,7 +18,7 @@
   <a class="post-cat" href="../portfolio/index.html#extension">확장 프로그램</a>
   <h1>ConsoleAI, 개발자 콘솔 속 AI 디버깅 도우미</h1>
   <p class="post-sub">에러 메시지를 복사해 AI 창에 붙여 넣는 대신, 개발자 도구 콘솔에서 바로 물어보는 크롬 확장 프로그램</p>
-  <div class="post-meta"><span class="av" aria-hidden="true"><svg viewBox="14.25 17.25 72 72" aria-hidden="true" focusable="false"><path d="M50 72V47" fill="none" stroke="#FFFFFF" stroke-width="7" stroke-linecap="round"/><path d="M20 87c5-13 16-19 30-19s25 6 30 19z" fill="#FFFFFF"/><g fill="#FFC928"><path d="M48 57C31 59 19 48 19 31c17-2 30 9 29 26z"/><path d="M52 47c0-16 12-28 29-27 1 17-12 28-29 27z"/></g></svg></span><b>포스트릭스</b><span>2026. 12. 18.</span><span>읽는 데 3분</span></div>
+  <div class="post-meta"><span class="av" aria-hidden="true"><svg viewBox="6 6 88 88" aria-hidden="true" focusable="false"><g transform="rotate(-9 50 50)"><path d="M21.0 16.0H67.0a9.0 9.0 0 0 1 9.0 9.0V60.8L56.8 80.0H21.0a9.0 9.0 0 0 1 -9.0 -9.0V25.0a9.0 9.0 0 0 1 9.0 -9.0z" fill="#FFFFFF"/><path d="M76.0 60.8L60.3 64.3L56.8 80.0z" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="1.9" stroke-linejoin="round"/></g><g transform="rotate(5 50 50)"><path d="M35.0 22.0H81.0a9.0 9.0 0 0 1 9.0 9.0V66.8L70.8 86.0H35.0a9.0 9.0 0 0 1 -9.0 -9.0V31.0a9.0 9.0 0 0 1 9.0 -9.0z" fill="#FFC928"/><path d="M90.0 66.8L74.3 70.3L70.8 86.0z" fill="#E9A900" stroke="#E9A900" stroke-width="1.9" stroke-linejoin="round"/><path d="M40 54l10 10 20-21" fill="none" stroke="#142036" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/></g></svg></span><b>포스트릭스</b><span>2026. 12. 18.</span><span>읽는 데 3분</span></div>
 </div></header>
 <figure class="post-cover"><img src="../assets/img/work/cai-console.jpg" alt="ConsoleAI, 개발자 콘솔 속 AI 디버깅 도우미 대표 화면" loading="lazy" width="1280" height="800"></figure>
 <div class="nw post-body">
@@ -27,7 +27,7 @@
   <h2 id="s1"><span class="n">01</span>복사하고, 붙여 넣고, 다시 복사하고</h2><p>웹 개발을 하다 에러가 나면 보통 이렇게 해요. 콘솔의 빨간 메시지를 복사하고, AI 채팅 창을 열어 붙여 넣고, 관련 코드를 또 복사해 붙여 넣어요. 답을 받으면 다시 코드로 돌아오고요.</p><p>ConsoleAI는 이 왕복을 없애려고 만들었어요. <strong>에러가 난 그 자리, 개발자 도구 콘솔에서</strong> 바로 AI에게 물어볼 수 있어요.</p><h2 id="s2"><span class="n">02</span>콘솔에서 바로 물어봐요</h2><p>확장 프로그램을 설치하고 콘솔에 <strong>ai`질문`</strong>처럼 입력하면 돼요. 콘솔에 쌓인 에러와 실패한 요청을 함께 보고 원인과 해결 방법을 알려 줘요. 한국어로 물어도 돼요.</p><figure><img src="../assets/img/work/cai-console.jpg" alt="ConsoleAI 콘솔 사용 예시" loading="lazy" width="1280" height="800"><figcaption>사용 흐름을 다시 그린 예시 화면: 에러 두 개가 어떻게 이어졌는지 콘솔에서 바로 설명해 줘요.</figcaption></figure><h2 id="s3"><span class="n">03</span>에러와 실패한 요청을 알아서 모아요</h2><p>ConsoleAI는 페이지에서 일어나는 <strong>console.error 메시지</strong>와 <strong>실패한 fetch, XMLHttpRequest 요청</strong>을 자동으로 기록해요. 그래서 질문할 때 상황을 길게 설명하지 않아도 돼요.</p><div class="post-table"><table><thead><tr><th>명령어</th><th>하는 일</th></tr></thead><tbody><tr><td><code>ai`질문`</code>, <code>ai("질문")</code></td><td>AI에게 바로 질문해요</td></tr><tr><td><code>ai.init()</code></td><td>지금 페이지의 기본 정보를 분석해요</td></tr><tr><td><code>ai.analyzeErrors()</code></td><td>모아 둔 콘솔 에러를 분석해요</td></tr><tr><td><code>ai.analyzeNetwork()</code></td><td>실패한 네트워크 요청을 분석해요</td></tr><tr><td><code>ai.diagnose()</code></td><td>에러와 네트워크를 한꺼번에 진단해요</td></tr><tr><td><code>ai.history()</code>, <code>ai.clear()</code></td><td>기록을 보거나 지워요</td></tr></tbody></table></div><h2 id="s4"><span class="n">04</span>사이트별 기록과 설정</h2><p>대화와 분석 결과는 사이트마다 최근 40개까지 저장돼요. 설정 페이지에서는 사용할 모델과 답변 언어, 시스템 프롬프트를 고르고, 에러나 네트워크 실패가 생기면 자동으로 분석할지 정할 수 있어요. 저장된 대화를 골라 서로 비교해 볼 수도 있어요.</p><figure><img src="../assets/img/work/cai-settings.jpg" alt="ConsoleAI 설정 페이지" loading="lazy" width="1280" height="800"><figcaption>설정 페이지: 모델, 언어, 자동 분석 옵션을 정해요.</figcaption></figure><h2 id="s5"><span class="n">05</span>API 키는 내 브라우저에만</h2><p>ConsoleAI는 별도 서버가 없어요. 사용자가 자신의 Gemini API 키를 직접 넣고, 키는 <strong>그 브라우저의 저장소에만</strong> 보관돼요. 질문은 브라우저에서 바로 AI로 전달돼요. 개인정보 처리방침과 이용약관, 사용 설명서도 저장소에 함께 정리해 두었어요.</p><figure class="narrow"><img src="../assets/img/work/cai-popup.jpg" alt="ConsoleAI 팝업 화면" loading="lazy" width="760" height="1200"><figcaption>확장 프로그램 팝업: API 키를 넣고 사용법을 확인해요.</figcaption></figure><h2 id="s6"><span class="n">06</span>이런 분께 추천해요</h2><ul class="post-check"><li>웹 개발 중 에러를 <strong>AI에게 자주 물어보는</strong> 개발자</li><li>개발 팀에 맞는 <strong>사내 개발 도구</strong>를 확장 프로그램으로 만들고 싶은 곳</li><li>브라우저 안에서 <strong>AI를 업무 화면과 연결</strong>하고 싶은 곳</li></ul>
   <div class="post-tags"><span>#확장프로그램</span><span>#개발자도구</span><span>#디버깅</span><span>#Gemini</span><span>#오픈소스</span><span>#Chrome</span></div>
   <div class="post-author">
-    <span class="av" aria-hidden="true"><svg viewBox="14.25 17.25 72 72" aria-hidden="true" focusable="false"><path d="M50 72V47" fill="none" stroke="#FFFFFF" stroke-width="7" stroke-linecap="round"/><path d="M20 87c5-13 16-19 30-19s25 6 30 19z" fill="#FFFFFF"/><g fill="#FFC928"><path d="M48 57C31 59 19 48 19 31c17-2 30 9 29 26z"/><path d="M52 47c0-16 12-28 29-27 1 17-12 28-29 27z"/></g></svg></span>
+    <span class="av" aria-hidden="true"><svg viewBox="6 6 88 88" aria-hidden="true" focusable="false"><g transform="rotate(-9 50 50)"><path d="M21.0 16.0H67.0a9.0 9.0 0 0 1 9.0 9.0V60.8L56.8 80.0H21.0a9.0 9.0 0 0 1 -9.0 -9.0V25.0a9.0 9.0 0 0 1 9.0 -9.0z" fill="#FFFFFF"/><path d="M76.0 60.8L60.3 64.3L56.8 80.0z" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="1.9" stroke-linejoin="round"/></g><g transform="rotate(5 50 50)"><path d="M35.0 22.0H81.0a9.0 9.0 0 0 1 9.0 9.0V66.8L70.8 86.0H35.0a9.0 9.0 0 0 1 -9.0 -9.0V31.0a9.0 9.0 0 0 1 9.0 -9.0z" fill="#FFC928"/><path d="M90.0 66.8L74.3 70.3L70.8 86.0z" fill="#E9A900" stroke="#E9A900" stroke-width="1.9" stroke-linejoin="round"/><path d="M40 54l10 10 20-21" fill="none" stroke="#142036" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/></g></svg></span>
     <div><b>포스트릭스 POSTRIX</b><p>고객의 이야기를 듣고 소프트웨어로 해결하는 개발사예요. 이 글과 비슷한 고민이 있다면 편하게 이야기해 주세요.</p></div>
     <div class="acts"><a class="btn d arr" href="../contact/index.html">프로젝트 문의</a><a class="btn o" href="../services/index.html#extension">이 분야 자세히 보기</a></div>
   </div>
@@ -56,6 +56,6 @@
   <a class="btn y arr" href="../contact/index.html">문의하기</a>
 </div></div></section>
 </main>
-<script src="../assets/js/site.js?v=20261218j"></script>
+<script src="../assets/js/site.js?v=20261218l"></script>
 </body>
 </html>

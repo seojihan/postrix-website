@@ -660,8 +660,27 @@ a.stk.n:hover{box-shadow:5px 7px 0 var(--yd)}
 @media(max-width:600px){.stks{gap:10px 8px}.stk{padding:9px 12px 8px;border-radius:13px;box-shadow:2px 3px 0 var(--ink)}.stk.n{box-shadow:2px 3px 0 var(--yd)}.stk.off{box-shadow:none}.stk b{font-size:13.5px}.stk small{font-size:12px}}
 
 /* v9: 새싹 로고 */
-.logo .lg{display:block;height:34px;width:auto}
-.ft .logo .lg{height:40px}
+.logo .lg{display:block;height:38px;width:auto}
+.ft .logo .lg{height:44px}
 .post .av{background:var(--ink)}
 .post .av svg{width:74%;height:auto}
-@media(max-width:640px){.logo .lg{height:30px}}
+@media(max-width:640px){.logo .lg{height:33px}}
+.hd.solid .lg .bk,.hd.menu .lg .bk{color:#2b3b5e}
+
+/* v10: 이름과 스튜디오 이야기 */
+.nameq{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:14px 20px;margin:0 auto clamp(40px,5vw,60px);padding:26px 32px;background:#fff;border-radius:22px;max-width:760px;box-shadow:0 1px 0 var(--line)}
+.nameq .w{font-size:clamp(26px,3vw,38px);font-weight:800;letter-spacing:-.03em}
+.nameq .w b{background:var(--y);border-radius:8px;padding:0 4px}
+.nameq .op{font-size:clamp(22px,2.4vw,30px);font-weight:800;color:var(--yd)}
+.nameq .res{padding:2px 14px;border:2px solid var(--ink);border-radius:12px;box-shadow:3px 4px 0 var(--ink)}
+.story-steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;counter-reset:ss}
+.story-steps li{position:relative;background:#fff;border-radius:20px;padding:28px 26px}
+.story-steps li:not(:last-child)::after{content:"";position:absolute;right:-16px;top:50%;width:12px;height:12px;border:solid var(--yd);border-width:3px 3px 0 0;transform:translateY(-50%) rotate(45deg);z-index:1}
+.story-steps .st{display:inline-block;background:var(--y3);color:#8a6400;font-size:13px;font-weight:800;padding:4px 10px;border-radius:6px;margin-bottom:12px}
+.story-steps li:last-child .st{background:var(--ink);color:var(--y)}
+.story-steps h3{font-size:20px;font-weight:800;margin-bottom:8px}
+.story-steps p{color:var(--ink2);font-size:15.5px}
+.story-note{text-align:center;margin-top:clamp(28px,3vw,40px);font-weight:700;font-size:clamp(16px,1.4vw,18px)}
+@media(max-width:860px){.story-steps{grid-template-columns:minmax(0,1fr)}.story-steps li:not(:last-child)::after{right:auto;left:50%;top:auto;bottom:-16px;transform:translateX(-50%) rotate(135deg)}}
+.idea-note{margin-top:24px;padding:16px 18px;background:#fff;border-radius:14px;border:1.5px dashed rgba(17,19,24,.35);color:var(--ink2);font-size:15.5px;line-height:1.65}
+.idea-note b{color:var(--ink)}
