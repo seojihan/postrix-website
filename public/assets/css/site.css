@@ -658,3 +658,10 @@ a.stk.n:hover{box-shadow:5px 7px 0 var(--yd)}
 .geek-sum p span{display:inline-block;margin-top:4px;font-size:15.5px;font-weight:500;color:var(--ink2);letter-spacing:-.01em}
 @media(max-width:860px){.geek-sum{grid-template-columns:repeat(2,minmax(0,1fr))}.geek-sum p{grid-column:1/-1}}
 @media(max-width:600px){.stks{gap:10px 8px}.stk{padding:9px 12px 8px;border-radius:13px;box-shadow:2px 3px 0 var(--ink)}.stk.n{box-shadow:2px 3px 0 var(--yd)}.stk.off{box-shadow:none}.stk b{font-size:13.5px}.stk small{font-size:12px}}
+
+/* v9: 새싹 로고 */
+.logo .lg{display:block;height:34px;width:auto}
+.ft .logo .lg{height:40px}
+.post .av{background:var(--ink)}
+.post .av svg{width:74%;height:auto}
+@media(max-width:640px){.logo .lg{height:30px}}
