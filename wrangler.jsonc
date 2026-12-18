@@ -1,0 +1,7 @@
+{
+  "$schema": "https://unpkg.com/wrangler/config-schema.json",
+  // Cloudflare Workers에서 public 폴더를 정적 사이트로 배포합니다: npx wrangler deploy
+  "name": "postrix",
+  "compatibility_date": "2026-12-18",
+  "assets": { "directory": "./public", "not_found_handling": "404-page" }
+}
