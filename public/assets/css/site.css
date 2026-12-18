@@ -580,3 +580,4 @@ button{font:inherit;color:inherit}
 @media(max-width:900px){.howto{grid-template-columns:1fr}}
 .post .av{font-weight:900;font-style:italic;font-size:15px;color:var(--ink);background:var(--y)}
 .post-author .av{font-size:22px}
+.howto .pnote{margin-top:6px;font-size:14px;color:#a26c00;font-weight:600}
