@@ -30,14 +30,13 @@
 
   // 대표 프로젝트 (메뉴와 하단에 함께 쓰입니다)
   const PROJECTS = [
-    ['school-laptop', '학교 노트북 대여·관리 프로그램'],
+    ['school-laptop', '학교 노트북 대여·관리 웹사이트'],
+    ['bidradar', '공공입찰정보 자동화'],
+    ['cinebom', '씨네봄 홈페이지·모집 사이트'],
+    ['postrix-extension', 'Postrix 확장 프로그램'],
+    ['ai-workforce', 'AI 워크포스 플랫폼'],
     ['classon', '학원 관리 서비스 데모'],
     ['synccareer', 'SyncCareer 커리어 플랫폼'],
-    ['ai-workforce', 'AI 워크포스 플랫폼'],
-    ['bidradar', '공공 입찰 정보 자동화'],
-    ['cinebom', '씨네봄 홈페이지·모집 사이트'],
-    ['burger-hero', '버거히어로 홍보 페이지'],
-    ['postrix-extension', 'Postrix 확장 프로그램'],
     ['consoleai', 'ConsoleAI 개발자 도구']
   ];
 

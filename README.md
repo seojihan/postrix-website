@@ -10,7 +10,7 @@
 | 회사 개요 / 대표 인사말 / 비전·핵심 가치 / 연혁 | public/about/index.html, greeting.html, values.html, history.html |
 | 사업 분야 / 진행 절차 | public/services/index.html (#automation, #system, #saas, #web, #extension, #operation), process.html |
 | 포트폴리오 목록 | public/portfolio/index.html |
-| 프로젝트 소개 글 (블로그 형식) | public/portfolio/school-laptop.html, classon.html, synccareer.html, ai-workforce.html, bidradar.html, cinebom.html, burger-hero.html, postrix-extension.html, consoleai.html |
+| 프로젝트 소개 글 (블로그 형식) | public/portfolio/school-laptop.html, classon.html, synccareer.html, ai-workforce.html, bidradar.html, cinebom.html, postrix-extension.html, consoleai.html |
 | 프로젝트 문의 / 자주 묻는 질문 | public/contact/index.html, faq.html |
 | 개인정보 처리방침, 404 | public/privacy.html, public/404.html |
 
